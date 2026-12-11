@@ -1,0 +1,8 @@
+"nom","date_utc","octets","fichier","url"
+"eurostat_flux","2026-12-11 12:07:18",914762,"data/brut/eurostat_flux.csv","https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nasa_10_nf_tr/A.CP_MNAC.PAID+RECV.B1G+P51G+B2A3G+B8G+D41+D42.S11.?format=SDMX-CSV&startPeriod=1995&endPeriod=2025"
+"eurostat_passifs","2026-12-11 12:07:19",713945,"data/brut/eurostat_passifs.csv","https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nasa_10_f_bs/A.MIO_NAC.CO+NCO.S11.LIAB.F+F3+F4+F5.?format=SDMX-CSV&startPeriod=1995&endPeriod=2025"
+"eurostat_change","2026-12-11 12:07:19",284553,"data/brut/eurostat_change.csv","https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ert_bil_eur_a/A.AVG.NAC.?format=SDMX-CSV&startPeriod=1995&endPeriod=2025"
+"eurostat_flux_fiche","2026-12-11 12:07:19",2369,"data/brut/eurostat_flux_fiche.json","https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/nasa_10_nf_tr?format=json"
+"eurostat_passifs_fiche","2026-12-11 12:07:19",1853,"data/brut/eurostat_passifs_fiche.json","https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/nasa_10_f_bs?format=json"
+"ameco","2026-12-11 12:07:26",7358991,"data/brut/ameco.zip","https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip"
+"bce_actions_cotees","2026-12-11 12:07:31",54016860,"data/brut/bce_actions_cotees.csv","https://data-api.ecb.europa.eu/service/data/CSEC/....S11.....F511........?format=csvdata"

@@ -1,0 +1,14 @@
+# Données brutes : téléchargées par R/01_telechargement.R, jamais versionnées
+data/brut/*
+# Exception : le journal et le millésime du téléchargement, qui disent d'où viennent les données
+!data/brut/journal_telechargement.csv
+!data/brut/millesime.csv
+
+# Fichiers de session de R et de RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store
