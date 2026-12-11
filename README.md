@@ -17,11 +17,11 @@ Chaque script se lit de haut en bas, sans fonctions maison ; chaque variable cr�
 | `R/01_telechargement.R` | Télécharge Eurostat, AMECO et la BCE, note le millésime | `data/brut/` |
 | `R/02_extraction.R` | Extrait les séries utiles, dont celles de la BCE | `data/extraits/` |
 | `R/03_panel.R` | Construit le panel selon l'hypothèse de travail | `data/panel.csv` |
-| `R/04_statistiques_descriptives.R` | Statistiques, couverture, moyennes, corrélations, valeurs atypiques | `resultats/tables/` |
+| `R/04_statistiques_descriptives.R` | Tableaux de résultat (statistiques, corrélations, valeurs atypiques), couverture, moyennes | `resultats/tables/` |
 | `R/05_investissement_dividendes.R` | Série investissement et dividendes, nuages de points, régressions | `resultats/tables/`, `resultats/figures/` |
 
-Paquets : `dplyr` (scripts 02 à 05), `ggplot2`, `lmtest`, `sandwich` (script 05). Le script 01
-n'emploie que R de base. Les commentaires sont en français ; les titres des graphiques et les
+Paquets : `dplyr` (scripts 02 à 05), `stargazer` (script 04), `ggplot2`, `lmtest`, `sandwich`
+(script 05). Le script 01 n'emploie que R de base. Les commentaires sont en français ; les titres des graphiques et les
 libellés des tableaux sont en anglais, puisqu'ils sont destinés au prof.
 
 ## Dépôt git
@@ -109,9 +109,49 @@ sandwich 3.1.3), sans erreur ni avertissement.
   d'investissement en moins entre pays-années, 0,12 point au sein d'un même pays. Ce sont
   des corrélations : rien n'est contrôlé, et le sens de la causalité n'est pas établi.
 - **Valeurs atypiques** : 89 pays-années ont au moins une des huit variables à plus de trois
-  écarts types de la moyenne. Investissement : Irlande 2019 (67 % de la VAB), Bulgarie 2008,
-  Slovaquie 1996-1998. Dividendes versés : Luxembourg 2012-2013, Irlande 2023, Turquie
-  2012-2013 (autour de 50 % de la VAB).
+  écarts types de la moyenne (voir plus bas).
+
+## Tableaux de résultat
+
+Le script 04 produit trois tableaux mis en forme, chacun en `.txt` (à lire), en `.html`
+(à ouvrir dans un navigateur, puis à coller dans Word ou PowerPoint) et en `.csv`.
+
+- `tableau_statistiques` : une ligne par variable, avec les colonnes de la Table A1 de
+  Barradas (2017) : observations, moyenne, médiane, maximum, minimum, écart type,
+  asymétrie (skewness), aplatissement (kurtosis).
+- `tableau_correlations` : corrélations entre les huit variables du modèle, triangle
+  inférieur seulement, comme la Table 2 de Barradas.
+- `tableau_atypiques` : nombre de valeurs atypiques par pays et par variable.
+
+## Valeurs atypiques : commentaire
+
+Une valeur est dite atypique si elle s'écarte de plus de trois écarts types de la moyenne
+du panel, pour l'une des huit variables du modèle. C'est un repérage : aucun pays-année
+n'est retiré. 89 pays-années sur 823 sont concernés (136 valeurs), et trois pays en
+réunissent la moitié.
+
+| Pays | Pays-années | Ce qui sort de l'ordinaire |
+| --- | --- | --- |
+| Luxembourg | 21 | Dette de 4,7 à 6,4 années de VAB (2007-2025), revenus financiers jusqu'à 62 % de la VAB (2008), paiements financiers jusqu'à 75 % (2012) |
+| Chypre | 14 | Dette de 4,6 à 5,4 années de VAB (1997-1998, 2011-2017), épargne proche de zéro ou négative |
+| Irlande | 11 | Part des profits de 70 à 78 % de la VAB depuis 2015, investissement de 67 % de la VAB en 2019, croissance du PIB de 24,6 % en 2015 |
+| Roumanie | 9 | Taux réels de −23 % à +20 % (1997-1999), épargne de 47 à 55 % de la VAB (2009-2014), investissement de 5 % en 1996 |
+| Turquie | 8 | Taux réel de −39 % en 2022 et −30 % en 2023, part des profits de 71 à 73 %, paiements financiers de 52 à 54 % (2011-2013) |
+| Bulgarie | 7 | Investissement de 44 à 59 % de la VAB (2005-2008), taux réel de −21 % en 1998 |
+| Slovaquie | 5 | Investissement de 44 à 56 % de la VAB (1995-1999) |
+
+Lecture proposée, à vérifier avant de l'écrire dans le papier : le Luxembourg et Chypre
+portent la marque de places financières, où des sociétés de portefeuille classées parmi les
+sociétés non financières font transiter des dividendes et des prêts ; l'Irlande, celle des
+multinationales et de leurs actifs de propriété intellectuelle ; la Turquie, celle de la
+forte inflation de 2022-2023. Le reste tient à des épisodes datés : rattrapage de
+l'investissement en Europe centrale et orientale, taux réels extrêmes des années de crise
+ou de désinflation, récessions de 2009 et de 2020.
+
+Ces valeurs pèsent surtout sur la dette et les flux financiers. Sans les 89 pays-années
+(`atypiques_avec_sans.csv`), la dette moyenne passe de 1,57 à 1,42 année de VAB, les revenus
+financiers de 8,4 % à 7,7 % de la VAB et les paiements financiers de 20,8 % à 19,5 %. Les
+moyennes de l'investissement, de la rentabilité et de l'épargne bougent de moins de 2 %.
 
 ## Séries de la BCE : ce qu'elles mesurent
 
